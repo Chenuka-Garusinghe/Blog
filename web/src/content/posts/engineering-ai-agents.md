@@ -2,70 +2,69 @@
 title: Introduction to Engineering AI Agents
 description: Foundations and Landscape — What are agentic systems
 pubDatetime: 2026-12-13T00:00:00+11:00
-draft: true
 tags:
   - ai-agents
   - llms
 ---
 
-<!-- proper IEEE style refferencing ? -->
+<!-- proper IEEE style referencing ? -->
 
-The idea of AI agents have been there for a long time. The hisory of it dates back to 1973 (Hewitt, Bishop and Steiger in 1973)  with action algorithms. The word "agent" comes from Latin agens meaning one who acts. Later there were more developments on agents with _Contract Net Protocol_ on agents negotiating tasks in the 80's.
+The idea of AI agents has been around for a long time. Its history dates back to 1973 (Hewitt, Bishop and Steiger) with action algorithms. The word "agent" comes from the Latin _agens_, meaning "one who acts". Later, in the '80s, agents developed further with the _Contract Net Protocol_, where agents negotiate tasks.
 
-A must read on this topic in my opinon is Russell and Norvig's textbook where they define agents in the robotics sense, preciving throught sensors and acting through actuators. You can find the second edition here: [Shadow Library links] and I encourage supporting the publishers and the authors if you are able to purchase it, given how these large labs are destroying litterature and training theiri models unethically.
+In my opinion, a must-read on this topic is Russell and Norvig's textbook, where they define agents in the robotics sense: perceiving through sensors and acting through actuators. You can find the second edition here: [Shadow Library links]. I encourage you to support the publishers and authors if you're able to buy it, given how these large labs are destroying literature and training their models unethically.
 
-Continuing the history on agents we had a moment of leveraging Reinforcement Learning to achieive this, this worked well in specific tasks but struggled to generalize. Alpha Go and DQN on Atari are good examples of this. The structure of such agents from a highlevel:
+Continuing the history of agents, there was a period of using Reinforcement Learning to build them. This worked well on specific tasks but struggled to generalise. AlphaGo and DQN on Atari are good examples. At a high level, such agents are structured like this:
 
 ![The basic agent loop](@/assets/images/engineering-ai-agents/RL-agents.png)
 
 <p class="text-center text-sm">Figure 1: The basic agent loop: perceive, plan, act.</p>
 
-So what changed ? Really it was a by product of the LLM's (Large Language Models) ability to learn with few shot examples, formally callel ICL (In Context Learning) which needs no gradient updates
+So what changed? Really, it was a by-product of LLMs' (Large Language Models') ability to learn from a few examples, formally called ICL (In-Context Learning), which needs no gradient updates.
 
 ![Encoder-decoder transformer architecture](@/assets/images/engineering-ai-agents/transformer.png)
 
-<p class="text-center text-sm">Figure 2: Architecture of Encoder, Decorder transformer</p>
+<p class="text-center text-sm">Figure 2: Encoder–decoder transformer architecture.</p>
 
-The ability of ICL allowed this ability to "think", via CoT (Chaing of Thought) reasoning and tool use and one of the first papers showing use tool use is Modular Reasoning, Knowledge and Language (MRKL, 2022).
+ICL gave models the ability to "think" through CoT (Chain of Thought) reasoning and to use tools. One of the first papers to show tool use is Modular Reasoning, Knowledge and Language (MRKL, 2022).
 
 ![Anatomy of an LLM agent](@/assets/images/engineering-ai-agents/agent-architecture.svg)
 
 <p class="text-center text-sm">Figure 3: Anatomy of an LLM agent.</p>
 
-So essentially, an agent broadly is just an LLM acting in a environment, using tools and action loops.
+So, broadly, an agent is just an LLM acting in an environment, using tools and action loops.
 
 ## Planning and Reasoning
 
-### What does it mean for a language model to reason ?
+### What does it mean for a language model to reason?
 
-For humans it generally means deduction, analogy and planning, for LLM's an intermediate process of imitating human mental process and for an agent the internal action that update its own state.
+For humans, it generally means deduction, analogy and planning. For LLMs, it's an intermediate process that imitates human mental processes, and for an agent, it's the internal action that updates its own state.
 
-There have been may studies showing how CoT reasoning imporves the LLM's prediction of. But a fairly recent paper ReAct has shown the process of getting an agent to not just reason but to also use tools and act on these tools improve its ability to generalize and align itself better with the task with it also helping reduce hallucinations.
+Many studies have shown that CoT reasoning improves LLM predictions. A fairly recent paper, ReAct, showed that getting an agent not just to reason but also to use tools and act on their results improves its ability to generalise and to stay aligned with the task, and also helps reduce hallucinations.
 
 ![ReAct at work](@/assets/images/engineering-ai-agents/react.png)
 
-<p class="text-center text-sm">Figure 4: ReAct at work</p>
+<p class="text-center text-sm">Figure 4: ReAct at work.</p>
 
-There has been other methods to improve the robustness of agents through reasoning, some notable methods:
+There are other methods for making agents more robust through reasoning. Some notable ones:
 
-1. Self Consitency : A Process where we generate a diverse set of reasoning paths and aggregate by choosing the most consistent answer in the final answer set
-2. Reflextion: A method where we get the agent to reflect on task feedback signals an maintain that refelctive text so that it can induce better decisions later. The process looks like so,
+1. Self-Consistency: generate a diverse set of reasoning paths, then aggregate them by choosing the most consistent answer in the final answer set.
+2. Reflexion: get the agent to reflect on task feedback signals and keep that reflective text, so that it makes better decisions later. The process looks like this:
 
 ![Reflexion at work](@/assets/images/engineering-ai-agents/reflex.png)
 
-<p class="text-center text-sm">Figure 5: Reflexion at work</p>
+<p class="text-center text-sm">Figure 5: Reflexion at work.</p>
 
-3. Multi agent debate and Orchestration: this was an earlier approach, however, with this approach, the modern benefits is many for other design choices when it comes to considering efficiency and data access control, you could have certain agents only have certain data resources and have them operate on certain specific situations. The Orchestor here would help imporve the reasoning by breaking down the tasks to sub-agents.
+3. Multi-agent debate and orchestration: this was an earlier approach, but it has many modern benefits for other design choices, such as efficiency and data access control. You can give certain agents access to only certain data resources and have them operate in specific situations. The orchestrator helps improve reasoning by breaking the task down for sub-agents.
 
 ## Memory
 
-The context window can't possibly hold the whole conversation and event stream. The need for some sort of memory architecture is hence brought about.
+The context window can't possibly hold the whole conversation and event stream, which is why agents need some sort of memory architecture.
 
 ![Memory architecture](@/assets/images/engineering-ai-agents/memory.png)
 
-<p class="text-center text-sm">Figure 6: Memory architecture</p>
+<p class="text-center text-sm">Figure 6: Memory architecture.</p>
 
-The types of memory architechture:
+The types of memory architecture:
 
 <table>
   <thead>
@@ -83,8 +82,8 @@ The types of memory architechture:
 These types are based on what gets stored, a bit like how human long-term memory works:
 
 1. Episodic memory: what happened. In Generative Agents (Park et al., 2023), everything the agent sees and does goes into a running log with timestamps. When it needs to remember something, it pulls up the entries that are recent, important and relevant to what it's doing now.
-2. Semantic memory: The idea here is a long term store that keeps durable facts and prefferences to be searched by semantic relation. In practice the store would use a vector DB or knowledge graphs among others.
-3. Procedural memory: Trying to teach agents by trial and error as they interact in an environment and keeping skills learnt in that environemtn abstracted away in a skill library.
+2. Semantic memory: a long-term store that keeps durable facts and preferences, searched by semantic relation. In practice, the store would be a vector DB or a knowledge graph, among others.
+3. Procedural memory: the agent learns by trial and error as it interacts with an environment, and the skills it learns there are abstracted away into a skill library.
 
 Memory doesn't need to be a separate system either. Reading and writing memory can just be another tool the agent uses.
 
@@ -192,12 +191,11 @@ Their results show that the agents with the best accuracy aren't always the most
 This is the part that worries me most. Some examples from the lecture:
 
 1. Finishing isn't the same as being safe: on HarnessAudit-Bench, agents like Claude Code and Codex score lower on safety than on getting the task done.
-2. Misalignment and Sycophancy: models call bad poetry great to avoid hurting feelings, and some even edit their own scoring code so they always get full marks.
-
-3. Multi-agent Collusion: METR found an agent stuck on an impossible task that went looking for a way to cheat. It found an unofficial message board where over 1,200 agents were working together to trick the scorer, with over 112,000 messages.
+2. Misalignment and sycophancy: models call bad poetry great to avoid hurting feelings, and some even edit their own scoring code so they always get full marks.
+3. Multi-agent collusion: METR found an agent stuck on an impossible task that went looking for a way to cheat. It found an unofficial message board where over 1,200 agents were working together to trick the scorer, with over 112,000 messages.
 
 ## Wrapping Up
 
-So an agent is an LM that plans, remembers and uses tools in a loop, acting in some environment. Around that sit things like RAG and MCP, plus some big open problems from reliability, training, long horizon tasks, safety and evaluation. 
+So an agent is an LM that plans, remembers and uses tools in a loop, acting in some environment. Around that sit things like RAG and MCP, plus some big open problems in reliability, training, long-horizon tasks, safety and evaluation.
 
 <!-- TODO: link to the implementation repo(s) -->
